@@ -114,8 +114,12 @@
       transform: scale(1) translateY(0);
     }
 
-    /* Toast notification */
+    /* Toast notification (positioned bottom-left so it never overlaps Cortex) */
     #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 9998;
       transform: translateY(120%);
       opacity: 0;
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
@@ -123,6 +127,113 @@
     #toast.show {
       transform: translateY(0);
       opacity: 1;
+    }
+
+    /* Cortex Portfolio Assistant — Explicit Self-Contained Styles */
+    @keyframes botPulseRing {
+      0% { transform: scale(1); opacity: 0.45; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    @keyframes msgPopIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    .chat-msg-in {
+      animation: msgPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .typing-dot {
+      animation: typingBounce 1.1s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    #cortex-launcher {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: 9999px;
+      border: none;
+      background: linear-gradient(135deg, #2563EB, #0D9488);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.45), 0 4px 12px -2px rgba(15, 23, 42, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #cortex-launcher:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 16px 32px -6px rgba(37, 99, 235, 0.55), 0 6px 16px -2px rgba(15, 23, 42, 0.18);
+    }
+    #cortex-launcher:active {
+      transform: scale(0.97);
+    }
+    #cortex-launcher .bot-pulse-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(13, 148, 136, 0.45));
+      pointer-events: none;
+      z-index: -1;
+      animation: botPulseRing 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+
+    #cortex-greeting {
+      position: fixed;
+      bottom: 84px;
+      right: 24px;
+      z-index: 9999;
+      max-width: 280px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid #E2E8F0;
+      border-radius: 16px 16px 4px 16px;
+      padding: 10px 14px;
+      box-shadow: 0 14px 34px -6px rgba(15, 23, 42, 0.14);
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+    #cortex-greeting.show {
+      display: flex;
+      animation: msgPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    #cortex-window {
+      position: fixed;
+      right: 24px;
+      bottom: 88px;
+      width: min(380px, calc(100vw - 32px));
+      height: min(520px, calc(100vh - 120px));
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(14px);
+      border: 1px solid #E2E8F0;
+      border-radius: 24px;
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.22), 0 4px 16px -4px rgba(37, 99, 235, 0.12);
+      overflow: hidden;
+    }
+    #cortex-window.open {
+      display: flex;
+      animation: msgPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (max-width: 480px) {
+      #cortex-launcher { bottom: 16px; right: 16px; padding: 11px 16px; font-size: 13px; }
+      #cortex-greeting { bottom: 74px; right: 16px; max-width: calc(100vw - 32px); }
+      #cortex-window { right: 16px; bottom: 78px; width: calc(100vw - 32px); height: min(500px, calc(100vh - 104px)); }
     }
   </style>
 </head>
@@ -142,7 +253,11 @@
         </nav>
 
         <!-- Desktop Right CTA -->
-        <div class="hidden md:flex items-center">
+        <div class="hidden md:flex items-center gap-2.5">
+          <button type="button" id="nav-cortex-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-skytint text-cobalt border border-blue-200/80 text-xs font-semibold tracking-wide hover:bg-cobalt hover:text-white transition-colors shadow-xs">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            <span>Ask Cortex</span>
+          </button>
           <a href="#contact" data-route="contact" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-deepslate text-white text-xs font-semibold tracking-wide hover:bg-cobalt transition-colors shadow-sm">
             <span>Get in Touch</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
@@ -168,6 +283,10 @@
       <a href="#experience" data-route="experience" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-skytint hover:text-cobalt transition-colors">Experience</a>
       <a href="#about" data-route="about" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-skytint hover:text-cobalt transition-colors">About</a>
       <a href="#contact" data-route="contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-skytint hover:text-cobalt transition-colors">Contact</a>
+      <button type="button" id="mobile-cortex-btn" class="w-full text-left flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-cobalt bg-skytint/70 hover:bg-skytint transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+        <span>Ask Cortex</span>
+      </button>
     </div>
   </header>
 
@@ -649,7 +768,7 @@
           <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt mb-2">Reach Out</p>
           <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-deepslate tracking-tight">Get in Touch</h1>
           <p class="mt-3 text-base text-slate-600 leading-relaxed">
-            Interested in collaborating on Edge AI, embedded hardware, VLSI design, or internship opportunities? Feel free to reach out directly or send a message below.
+            Interested in collaborating on Edge AI, embedded hardware, VLSI design, or engineering projects? Feel free to reach out directly or send a message below.
           </p>
         </div>
 
@@ -724,12 +843,12 @@
 
                 <div>
                   <label for="contact-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Subject</label>
-                  <input id="contact-subject" type="text" required placeholder="Project collaboration / Internship opportunity" class="w-full px-4 py-3 rounded-xl bg-porcelain border border-slate-200 text-sm text-deepslate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cobalt/30 focus:border-cobalt transition-all" />
+                  <input id="contact-subject" type="text" required placeholder="Project collaboration / Technical inquiry" class="w-full px-4 py-3 rounded-xl bg-porcelain border border-slate-200 text-sm text-deepslate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cobalt/30 focus:border-cobalt transition-all" />
                 </div>
 
                 <div>
                   <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Message</label>
-                  <textarea id="contact-message" rows="4" required placeholder="Tell me about your project or opportunity..." class="w-full px-4 py-3 rounded-xl bg-porcelain border border-slate-200 text-sm text-deepslate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cobalt/30 focus:border-cobalt transition-all resize-none"></textarea>
+                  <textarea id="contact-message" rows="4" required placeholder="Tell me about your project or inquiry..." class="w-full px-4 py-3 rounded-xl bg-porcelain border border-slate-200 text-sm text-deepslate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cobalt/30 focus:border-cobalt transition-all resize-none"></textarea>
                 </div>
 
                 <!-- Inline Error Message -->
@@ -849,10 +968,85 @@
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-deepslate text-white text-xs sm:text-sm font-medium shadow-xl">
+  <div id="toast" class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-deepslate text-white text-xs sm:text-sm font-medium shadow-xl">
     <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
     <span id="toast-message">Copied to clipboard!</span>
   </div>
+
+  <!-- ==================== PORTFOLIO ASSISTANT CHATBOT (CORTEX) ==================== -->
+  <!-- Dismissible Greeting Bubble -->
+  <div id="cortex-greeting" role="status">
+    <p class="text-xs font-medium text-deepslate leading-snug">
+      Hi! I'm Cortex — ask me about Sharath's projects, skills, or resume.
+    </p>
+    <button id="chatbot-greeting-close" type="button" aria-label="Dismiss greeting" class="text-slate-400 hover:text-deepslate transition-colors shrink-0 -mt-0.5">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Chat Window -->
+  <div id="cortex-window" role="dialog" aria-label="Cortex Portfolio Assistant Chat">
+    <!-- Chat Header -->
+    <div class="px-4 py-3.5 bg-gradient-to-r from-skytint via-white to-alabaster border-b border-slate-200/80 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="relative w-9 h-9 rounded-2xl bg-gradient-to-br from-cobalt to-tealaccent text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" title="Online"></span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h2 class="font-display text-sm font-bold text-deepslate leading-tight truncate">Cortex</h2>
+            <span class="font-mono text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md border border-emerald-200">Online</span>
+          </div>
+          <p class="text-[11px] text-slate-500 truncate">Sharath's Portfolio Assistant</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="chatbot-clear" type="button" title="Clear chat" aria-label="Clear chat" class="p-2 rounded-xl text-slate-400 hover:text-cobalt hover:bg-skytint/70 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        </button>
+        <button id="chatbot-close" type="button" title="Close chat" aria-label="Close chat" class="p-2 rounded-xl text-slate-400 hover:text-deepslate hover:bg-slate-100 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Message Feed -->
+    <div id="chatbot-messages" class="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-porcelain/60"></div>
+
+    <!-- Quick-Reply Suggestion Chips -->
+    <div id="chatbot-chips" class="px-3.5 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto shrink-0">
+      <button type="button" data-chat-q="Projects" class="chat-chip shrink-0 px-3 py-1 rounded-full bg-skytint text-cobalt text-[11px] font-semibold border border-blue-100 hover:bg-cobalt hover:text-white transition-colors">Projects</button>
+      <button type="button" data-chat-q="Internships" class="chat-chip shrink-0 px-3 py-1 rounded-full bg-softslate text-slate-700 text-[11px] font-semibold border border-slate-200/80 hover:border-cobalt hover:text-cobalt transition-colors">Internships</button>
+      <button type="button" data-chat-q="Skills" class="chat-chip shrink-0 px-3 py-1 rounded-full bg-teal-50 text-tealaccent text-[11px] font-semibold border border-teal-100 hover:bg-tealaccent hover:text-white transition-colors">Skills</button>
+      <button type="button" data-chat-q="Education" class="chat-chip shrink-0 px-3 py-1 rounded-full bg-softslate text-slate-700 text-[11px] font-semibold border border-slate-200/80 hover:border-cobalt hover:text-cobalt transition-colors">Education</button>
+      <button type="button" data-chat-q="Achievements" class="chat-chip shrink-0 px-3 py-1 rounded-full bg-softslate text-slate-700 text-[11px] font-semibold border border-slate-200/80 hover:border-cobalt hover:text-cobalt transition-colors">Achievements</button>
+      <button type="button" data-chat-q="Resume" class="chat-chip shrink-0 px-3 py-1 rounded-full bg-softslate text-slate-700 text-[11px] font-semibold border border-slate-200/80 hover:border-cobalt hover:text-cobalt transition-colors">Resume</button>
+      <button type="button" data-chat-q="Contact" class="chat-chip shrink-0 px-3 py-1 rounded-full bg-softslate text-slate-700 text-[11px] font-semibold border border-slate-200/80 hover:border-cobalt hover:text-cobalt transition-colors">Contact</button>
+    </div>
+
+    <!-- Input Bar -->
+    <form id="chatbot-form" class="p-3 bg-white border-t border-slate-200/80 flex items-center gap-2 shrink-0">
+      <input id="chatbot-input" type="text" autocomplete="off" placeholder="Ask Cortex about projects, skills, resume..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-porcelain border border-slate-200 text-xs sm:text-sm text-deepslate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cobalt/30 focus:border-cobalt transition-all" />
+      <button type="submit" aria-label="Send message" class="p-2.5 rounded-xl bg-cobalt text-white hover:bg-blue-700 transition-colors shadow-sm shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Floating Pill Launcher Button -->
+  <button id="cortex-launcher" type="button" title="Ask Cortex" aria-label="Ask Cortex" aria-expanded="false">
+    <span class="bot-pulse-ring"></span>
+    <svg id="chatbot-icon-open" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+    </svg>
+    <svg id="chatbot-icon-close" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" style="display:none;">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+    <span id="cortex-launcher-label">Ask Cortex</span>
+  </button>
 
   <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
   <script>
@@ -1173,7 +1367,7 @@
 
     function openProjectModal(projectId) {
       const project = PROJECTS.find(p => p.id === projectId);
-      if (!project) return;
+      if (!project || !projectModal) return;
 
       document.getElementById('modal-svg').innerHTML = project.svg;
       document.getElementById('modal-categories').textContent = project.categories.join(' · ');
@@ -1198,13 +1392,14 @@
     }
 
     function closeProjectModal() {
+      if (!projectModal) return;
       projectModal.classList.remove('open');
       document.body.style.overflow = '';
     }
 
     function openExperienceModal(expId) {
       const exp = EXPERIENCES.find(e => e.id === expId);
-      if (!exp) return;
+      if (!exp || !expModal) return;
 
       document.getElementById('exp-modal-duration').textContent = exp.duration;
       document.getElementById('exp-modal-title').textContent = exp.company;
@@ -1229,24 +1424,30 @@
     }
 
     function closeExperienceModal() {
+      if (!expModal) return;
       expModal.classList.remove('open');
       document.body.style.overflow = '';
     }
 
-    projectModalCloseBtn.addEventListener('click', closeProjectModal);
-    projectModal.addEventListener('click', (e) => {
-      if (e.target === projectModal) closeProjectModal();
-    });
+    if (projectModalCloseBtn) projectModalCloseBtn.addEventListener('click', closeProjectModal);
+    if (projectModal) {
+      projectModal.addEventListener('click', (e) => {
+        if (e.target === projectModal) closeProjectModal();
+      });
+    }
 
-    expModalCloseBtn.addEventListener('click', closeExperienceModal);
-    expModal.addEventListener('click', (e) => {
-      if (e.target === expModal) closeExperienceModal();
-    });
+    if (expModalCloseBtn) expModalCloseBtn.addEventListener('click', closeExperienceModal);
+    if (expModal) {
+      expModal.addEventListener('click', (e) => {
+        if (e.target === expModal) closeExperienceModal();
+      });
+    }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (projectModal.classList.contains('open')) closeProjectModal();
-        if (expModal.classList.contains('open')) closeExperienceModal();
+        if (projectModal && projectModal.classList.contains('open')) closeProjectModal();
+        if (expModal && expModal.classList.contains('open')) closeExperienceModal();
+        if (chatbotWindow && chatbotWindow.classList.contains('open')) closeChatbot();
       }
     });
 
@@ -1280,7 +1481,7 @@
           y += 8;
           doc.setFont('helvetica', 'bold');
           doc.setFontSize(11);
-          doc.setTextColor(37, 99, 235); // Cobalt
+          doc.setTextColor(37, 99, 235);
           doc.text(title.toUpperCase(), margin, y);
           y += 5;
           doc.setDrawColor(203, 213, 225);
@@ -1482,23 +1683,26 @@
     const menuIconClose = document.getElementById('menu-icon-close');
 
     function closeMobileMenu() {
+      if (!mobileMenu) return;
       mobileMenu.classList.add('hidden');
-      menuIconOpen.classList.remove('hidden');
-      menuIconClose.classList.add('hidden');
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      if (menuIconOpen) menuIconOpen.classList.remove('hidden');
+      if (menuIconClose) menuIconClose.classList.add('hidden');
+      if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
     }
 
-    mobileMenuBtn.addEventListener('click', () => {
-      const isHidden = mobileMenu.classList.contains('hidden');
-      if (isHidden) {
-        mobileMenu.classList.remove('hidden');
-        menuIconOpen.classList.add('hidden');
-        menuIconClose.classList.remove('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', 'true');
-      } else {
-        closeMobileMenu();
-      }
-    });
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        if (isHidden) {
+          mobileMenu.classList.remove('hidden');
+          menuIconOpen.classList.add('hidden');
+          menuIconClose.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          closeMobileMenu();
+        }
+      });
+    }
 
     // -------------------------------------------------------------------------
     // 10. ONE-CLICK COPY TO CLIPBOARD + TOAST NOTIFICATION
@@ -1508,6 +1712,7 @@
     function showToast(message) {
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
       toastMsg.textContent = message;
       toast.classList.add('show');
       clearTimeout(toastTimer);
@@ -1541,48 +1746,411 @@
     const formSuccess = document.getElementById('form-success');
     const resetFormBtn = document.getElementById('reset-form-btn');
 
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('contact-name').value.trim();
-      const email = document.getElementById('contact-email').value.trim();
-      const subject = document.getElementById('contact-subject').value.trim();
-      const message = document.getElementById('contact-message').value.trim();
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const subject = document.getElementById('contact-subject').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
 
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-      if (!name || !email || !subject || !message) {
-        formError.textContent = 'Please fill in all fields before sending your message.';
-        formError.classList.remove('hidden');
-        return;
+        if (!name || !email || !subject || !message) {
+          formError.textContent = 'Please fill in all fields before sending your message.';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        if (!emailRegex.test(email)) {
+          formError.textContent = 'Please enter a valid email address.';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        formError.classList.add('hidden');
+        contactForm.classList.add('hidden');
+        formSuccess.classList.remove('hidden');
+        showToast('Message sent successfully!');
+      });
+    }
+
+    if (resetFormBtn) {
+      resetFormBtn.addEventListener('click', () => {
+        contactForm.reset();
+        formSuccess.classList.add('hidden');
+        contactForm.classList.remove('hidden');
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. PORTFOLIO ASSISTANT CHATBOT — CORTEX (OFFLINE KNOWLEDGE BASE + ACTIONS)
+    // -------------------------------------------------------------------------
+    const chatbotWindow = document.getElementById('cortex-window');
+    const chatbotLauncher = document.getElementById('cortex-launcher');
+    const chatbotLauncherLabel = document.getElementById('cortex-launcher-label');
+    const navCortexBtn = document.getElementById('nav-cortex-btn');
+    const mobileCortexBtn = document.getElementById('mobile-cortex-btn');
+    const chatbotClose = document.getElementById('chatbot-close');
+    const chatbotClear = document.getElementById('chatbot-clear');
+    const chatbotGreeting = document.getElementById('cortex-greeting');
+    const chatbotGreetingClose = document.getElementById('chatbot-greeting-close');
+    const chatbotMessages = document.getElementById('chatbot-messages');
+    const chatbotForm = document.getElementById('chatbot-form');
+    const chatbotInput = document.getElementById('chatbot-input');
+    const chatbotIconOpen = document.getElementById('chatbot-icon-open');
+    const chatbotIconClose = document.getElementById('chatbot-icon-close');
+
+    let greetingDismissed = false;
+
+    function openChatbot() {
+      if (!chatbotWindow) return;
+      chatbotWindow.classList.add('open');
+      chatbotLauncher.setAttribute('aria-expanded', 'true');
+      chatbotIconOpen.style.display = 'none';
+      chatbotIconClose.style.display = 'block';
+      if (chatbotLauncherLabel) chatbotLauncherLabel.textContent = 'Close';
+      dismissGreeting();
+      setTimeout(() => chatbotInput.focus(), 180);
+    }
+
+    function closeChatbot() {
+      if (!chatbotWindow) return;
+      chatbotWindow.classList.remove('open');
+      chatbotLauncher.setAttribute('aria-expanded', 'false');
+      chatbotIconOpen.style.display = 'block';
+      chatbotIconClose.style.display = 'none';
+      if (chatbotLauncherLabel) chatbotLauncherLabel.textContent = 'Ask Cortex';
+    }
+
+    function toggleChatbot() {
+      if (chatbotWindow && chatbotWindow.classList.contains('open')) closeChatbot();
+      else openChatbot();
+    }
+
+    function dismissGreeting() {
+      greetingDismissed = true;
+      if (chatbotGreeting) chatbotGreeting.classList.remove('show');
+    }
+
+    if (chatbotLauncher) chatbotLauncher.addEventListener('click', toggleChatbot);
+    if (navCortexBtn) navCortexBtn.addEventListener('click', toggleChatbot);
+    if (mobileCortexBtn) {
+      mobileCortexBtn.addEventListener('click', () => {
+        closeMobileMenu();
+        openChatbot();
+      });
+    }
+    if (chatbotClose) chatbotClose.addEventListener('click', closeChatbot);
+    if (chatbotGreetingClose) chatbotGreetingClose.addEventListener('click', dismissGreeting);
+    if (chatbotGreeting) {
+      chatbotGreeting.addEventListener('click', (e) => {
+        if (!e.target.closest('#chatbot-greeting-close')) openChatbot();
+      });
+    }
+
+    function runBotAction(actionType, payload) {
+      if (actionType === 'route') {
+        navigateTo(payload, true);
+        if (window.innerWidth < 640) closeChatbot();
+      } else if (actionType === 'project') {
+        navigateTo('projects', true);
+        setTimeout(() => openProjectModal(payload), 120);
+        if (window.innerWidth < 640) closeChatbot();
+      } else if (actionType === 'resume') {
+        generateResumePDF();
+      } else if (actionType === 'linkedin') {
+        window.open('https://www.linkedin.com/in/sharathnair0508', '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function appendMessage(sender, text, actions = []) {
+      if (!chatbotMessages) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = `chat-msg-in flex flex-col ${sender === 'user' ? 'items-end' : 'items-start'}`;
+
+      const bubble = document.createElement('div');
+      bubble.className = sender === 'user'
+        ? 'max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-cobalt text-white text-xs sm:text-[13px] leading-relaxed shadow-xs'
+        : 'max-w-[88%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-[13px] leading-relaxed shadow-soft';
+      bubble.textContent = text;
+      wrapper.appendChild(bubble);
+
+      if (actions.length > 0 && sender === 'bot') {
+        const actionRow = document.createElement('div');
+        actionRow.className = 'mt-2 flex flex-wrap gap-1.5 max-w-[90%]';
+        actions.forEach(act => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-skytint text-cobalt border border-blue-200/70 text-[11px] font-semibold hover:bg-cobalt hover:text-white transition-colors';
+          btn.textContent = act.label;
+          btn.addEventListener('click', () => runBotAction(act.type, act.payload));
+          actionRow.appendChild(btn);
+        });
+        wrapper.appendChild(actionRow);
       }
 
-      if (!emailRegex.test(email)) {
-        formError.textContent = 'Please enter a valid email address.';
-        formError.classList.remove('hidden');
-        return;
+      chatbotMessages.appendChild(wrapper);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+
+    function showTypingIndicator() {
+      const el = document.createElement('div');
+      el.id = 'chatbot-typing';
+      el.className = 'chat-msg-in flex items-start';
+      el.innerHTML = `
+        <div class="px-3.5 py-3 rounded-2xl rounded-bl-sm bg-white border border-slate-200/80 shadow-soft flex items-center gap-1.5">
+          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-cobalt"></span>
+          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-cobalt"></span>
+          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-tealaccent"></span>
+        </div>
+      `;
+      chatbotMessages.appendChild(el);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+      return el;
+    }
+
+    function getBotResponse(rawQuery) {
+      const q = rawQuery.toLowerCase().trim();
+
+      // Bot identity / name queries
+      if (/\b(who are you|your name|what are you|cortex|bot name)\b/.test(q)) {
+        return {
+          text: "I'm Cortex, Sharath Nair's interactive portfolio assistant! I can walk you through his Edge AI & VLSI projects, internships, skills, education, achievements, or help you download his resume PDF.",
+          actions: [
+            { label: 'Explore Projects', type: 'route', payload: 'projects' },
+            { label: 'Download Resume PDF', type: 'resume' }
+          ]
+        };
       }
 
-      formError.classList.add('hidden');
-      contactForm.classList.add('hidden');
-      formSuccess.classList.remove('hidden');
-      showToast('Message sent successfully!');
-    });
+      // Greetings
+      if (/^(hi|hello|hey|good morning|good afternoon|good evening|namaste)\b/.test(q)) {
+        return {
+          text: "Hello! I'm Cortex, Sharath's portfolio assistant. Ask me about his Edge AI & VLSI projects, internships, skills, education, achievements, or how to download his resume.",
+          actions: [
+            { label: 'Explore Projects', type: 'route', payload: 'projects' },
+            { label: 'Download Resume PDF', type: 'resume' }
+          ]
+        };
+      }
 
-    resetFormBtn.addEventListener('click', () => {
-      contactForm.reset();
-      formSuccess.classList.add('hidden');
-      contactForm.classList.remove('hidden');
+      // Thanks / Goodbye
+      if (/\b(thanks|thank you|thx|bye|goodbye|see you)\b/.test(q)) {
+        return {
+          text: "You're welcome! Feel free to reach out to Sharath anytime via email or LinkedIn.",
+          actions: [
+            { label: 'Go to Contact', type: 'route', payload: 'contact' },
+            { label: 'Open LinkedIn', type: 'linkedin' }
+          ]
+        };
+      }
+
+      // Specific Projects
+      if (/sentinel|accelerator|coprocessor|fault/.test(q)) {
+        return {
+          text: "Sentinel Core is a reliability-aware Edge AI coprocessor architecture developed in RTL/Verilog HDL, combining low-precision neural acceleration with runtime health monitoring and fault diagnostics.",
+          actions: [
+            { label: 'Open Sentinel Core', type: 'project', payload: 'sentinel-core' },
+            { label: 'Explore Projects', type: 'route', payload: 'projects' }
+          ]
+        };
+      }
+
+      if (/csrr|food|adulteration|antenna|rf|resonator/.test(q)) {
+        return {
+          text: "The CSRR-Based Disposable Card & Reader project uses a Complementary Split-Ring Resonator (CSRR) antenna to sense electromagnetic-property changes in food samples for rapid adulteration detection.",
+          actions: [
+            { label: 'Open CSRR Project', type: 'project', payload: 'csrr-food' }
+          ]
+        };
+      }
+
+      if (/drowsiness|adas|rover|vgg16|braking|esp32/.test(q)) {
+        return {
+          text: "The Edge-Based Driver Drowsiness Detection System is an active ADAS rover integrating a 130M-parameter VGG16 neural network with an ESP32 microcontroller for real-time autonomous braking.",
+          actions: [
+            { label: 'Open ADAS Rover', type: 'project', payload: 'driver-drowsiness' }
+          ]
+        };
+      }
+
+      if (/niti|vahan|city arena|autonomous vehicle/.test(q)) {
+        return {
+          text: "Niti Vahan (e-Yantra) is an autonomous city-arena vehicle engineered to prioritize disciplined navigation, controlled actuation, and road safety over raw speed.",
+          actions: [
+            { label: 'Open Niti Vahan', type: 'project', payload: 'niti-vahan' }
+          ]
+        };
+      }
+
+      if (/logic quest|risc-v|riscv|cpu|processor|verilog/.test(q)) {
+        return {
+          text: "Logic Quest (e-Yantra) is a single-cycle RISC-V processor designed and implemented in Verilog HDL, covering the datapath, ALU, register file, control logic, and instruction execution flow.",
+          actions: [
+            { label: 'Open Logic Quest', type: 'project', payload: 'logic-quest' }
+          ]
+        };
+      }
+
+      // General Projects
+      if (/project|work|build|built|portfolio/.test(q)) {
+        return {
+          text: "Sharath has 5 engineering projects: Sentinel Core (Edge AI Accelerator), CSRR Food Adulteration Detector, Driver Drowsiness ADAS Rover (VGG16 + ESP32), Niti Vahan (e-Yantra), and Logic Quest (RISC-V in Verilog).",
+          actions: [
+            { label: 'Explore Projects', type: 'route', payload: 'projects' },
+            { label: 'Open Sentinel Core', type: 'project', payload: 'sentinel-core' },
+            { label: 'Open CSRR Project', type: 'project', payload: 'csrr-food' }
+          ]
+        };
+      }
+
+      // Internships / Experience
+      if (/intern|experience|inamigos|saron|corizo|company|job/.test(q)) {
+        return {
+          text: "Sharath has completed 3 internships: InAmigos Foundation (May – June 2026, Web Dev & Figma UI/UX), Saron Innovature Labs LLP (June 2025, Embedded Systems, Arduino & Firebase IoT), and Corizo Edutech (Oct – Nov 2024, Full-Stack CRUD & E-Commerce).",
+          actions: [
+            { label: 'View Experience', type: 'route', payload: 'experience' }
+          ]
+        };
+      }
+
+      // Skills & Languages
+      if (/skill|tech|stack|language|python|arduino|iot|figma|deep learning|cnn/.test(q)) {
+        return {
+          text: "Sharath's skills span Software (Web Dev, Python, C, Embedded C, Verilog HDL, Figma), Hardware (Arduino, ESP32, IoT, CSRR Antennas), Data & AI (Deep Learning, VGG16 CNNs, Data Analysis, Edge AI), and Project Management. He speaks English, Malayalam, Hindi, and Tamil.",
+          actions: [
+            { label: 'View About & Skills', type: 'route', payload: 'about' }
+          ]
+        };
+      }
+
+      // Education
+      if (/education|college|degree|cgpa|school|b\.?tech|ece|jcet|study/.test(q)) {
+        return {
+          text: "Sharath is pursuing a B.Tech in ECE at Jawaharlal College of Engineering and Technology (2023–2027, 7.28 CGPA). He completed 12th Science at Greenway Modern School, Delhi (2023, 75.00%).",
+          actions: [
+            { label: 'View About Page', type: 'route', payload: 'about' }
+          ]
+        };
+      }
+
+      // Achievements & Leadership
+      if (/achieve|award|medal|olympiad|sslc|leader|iedc|ecconz|club|extra/.test(q)) {
+        return {
+          text: "Sharath won the Gold Medal of Excellence in the International Math Olympiad and the Academic Excellence Award for scoring 90% in SSLC. On campus, he serves as Community Lead at IEDC JCET and Joint Secretary of ECCONZ JCET.",
+          actions: [
+            { label: 'View About Page', type: 'route', payload: 'about' }
+          ]
+        };
+      }
+
+      // Resume / CV
+      if (/resume|cv|pdf|download/.test(q)) {
+        return {
+          text: "You can download Sharath's formatted Resume PDF directly right here, or visit the About page.",
+          actions: [
+            { label: 'Download Resume PDF', type: 'resume' },
+            { label: 'View About Page', type: 'route', payload: 'about' }
+          ]
+        };
+      }
+
+      // Contact / Location / Email / LinkedIn (Never expose phone number)
+      if (/contact|email|mail|linkedin|location|where|reach|hire|palakkad|kerala|phone|number/.test(q)) {
+        return {
+          text: "Sharath is based in Palakkad, Kerala, India. You can reach him via email at nair.sharath0508@gmail.com or connect on LinkedIn.",
+          actions: [
+            { label: 'Go to Contact', type: 'route', payload: 'contact' },
+            { label: 'Open LinkedIn', type: 'linkedin' }
+          ]
+        };
+      }
+
+      // About / Summary
+      if (/who is|about|summary|sharath|intro/.test(q)) {
+        return {
+          text: "Sharath Nair is an innovative B.Tech ECE student from Palakkad, Kerala, India, focused on bridging hardware and artificial intelligence through embedded systems, RTL design, and edge-computing solutions.",
+          actions: [
+            { label: 'View About Page', type: 'route', payload: 'about' },
+            { label: 'Explore Projects', type: 'route', payload: 'projects' }
+          ]
+        };
+      }
+
+      // Fallback
+      return {
+        text: "I can help with Sharath's projects (Sentinel Core, CSRR, ADAS Rover, Niti Vahan, Logic Quest), internships, skills, education, leadership, achievements, resume PDF, or contact details. Try tapping one of the quick chips below!",
+        actions: [
+          { label: 'Explore Projects', type: 'route', payload: 'projects' },
+          { label: 'View Experience', type: 'route', payload: 'experience' },
+          { label: 'Go to Contact', type: 'route', payload: 'contact' }
+        ]
+      };
+    }
+
+    function handleUserQuery(query) {
+      const trimmed = query.trim();
+      if (!trimmed) return;
+
+      appendMessage('user', trimmed);
+      const typingEl = showTypingIndicator();
+
+      setTimeout(() => {
+        typingEl.remove();
+        const response = getBotResponse(trimmed);
+        appendMessage('bot', response.text, response.actions);
+      }, 420);
+    }
+
+    function resetChatbot() {
+      if (!chatbotMessages) return;
+      chatbotMessages.innerHTML = '';
+      appendMessage(
+        'bot',
+        "Hi! I'm Cortex, Sharath's portfolio assistant. Ask me anything about his projects, internships, skills, education, or resume.",
+        [
+          { label: 'Explore Projects', type: 'route', payload: 'projects' },
+          { label: 'Download Resume PDF', type: 'resume' }
+        ]
+      );
+    }
+
+    if (chatbotForm) {
+      chatbotForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = chatbotInput.value;
+        chatbotInput.value = '';
+        handleUserQuery(val);
+      });
+    }
+
+    if (chatbotClear) chatbotClear.addEventListener('click', resetChatbot);
+
+    document.querySelectorAll('.chat-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const q = chip.getAttribute('data-chat-q');
+        handleUserQuery(q);
+      });
     });
 
     // -------------------------------------------------------------------------
-    // 12. INITIALIZE PORTFOLIO ON LOAD
+    // 13. INITIALIZE PORTFOLIO ON LOAD
     // -------------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       renderHomeFeatured();
       renderProjectsGrid('All');
       renderExperienceTimeline();
+      resetChatbot();
       const initialRoute = window.location.hash.replace('#', '') || 'home';
       navigateTo(initialRoute, false);
+
+      // Show greeting bubble after a short delay if not opened or dismissed
+      setTimeout(() => {
+        if (!greetingDismissed && chatbotWindow && !chatbotWindow.classList.contains('open')) {
+          chatbotGreeting.classList.add('show');
+        }
+      }, 1200);
     });
   </script>
 </body>
