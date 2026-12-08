@@ -114,7 +114,7 @@
       transform: scale(1) translateY(0);
     }
 
-    /* Toast notification (positioned bottom-left so it never overlaps Cortex) */
+    /* Toast notification (positioned bottom-left so it never overlaps Tesla) */
     #toast {
       position: fixed;
       bottom: 24px;
@@ -129,7 +129,7 @@
       opacity: 1;
     }
 
-    /* Cortex Portfolio Assistant — Explicit Self-Contained Styles */
+    /* Tesla Portfolio Assistant — Explicit Self-Contained Styles */
     @keyframes botPulseRing {
       0% { transform: scale(1); opacity: 0.45; }
       100% { transform: scale(1.22); opacity: 0; }
@@ -151,7 +151,7 @@
     .typing-dot:nth-child(2) { animation-delay: 0.16s; }
     .typing-dot:nth-child(3) { animation-delay: 0.32s; }
 
-    #cortex-launcher {
+    #Tesla-launcher {
       position: fixed;
       bottom: 24px;
       right: 24px;
@@ -172,14 +172,14 @@
       box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.45), 0 4px 12px -2px rgba(15, 23, 42, 0.15);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    #cortex-launcher:hover {
+    #Tesla-launcher:hover {
       transform: translateY(-2px) scale(1.03);
       box-shadow: 0 16px 32px -6px rgba(37, 99, 235, 0.55), 0 6px 16px -2px rgba(15, 23, 42, 0.18);
     }
-    #cortex-launcher:active {
+    #Tesla-launcher:active {
       transform: scale(0.97);
     }
-    #cortex-launcher .bot-pulse-ring {
+    #Tesla-launcher .bot-pulse-ring {
       position: absolute;
       inset: 0;
       border-radius: 9999px;
@@ -189,7 +189,7 @@
       animation: botPulseRing 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
     }
 
-    #cortex-greeting {
+    #Tesla-greeting {
       position: fixed;
       bottom: 84px;
       right: 24px;
@@ -205,12 +205,12 @@
       gap: 10px;
       cursor: pointer;
     }
-    #cortex-greeting.show {
+    #Tesla-greeting.show {
       display: flex;
       animation: msgPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    #cortex-window {
+    #Tesla-window {
       position: fixed;
       right: 24px;
       bottom: 88px;
@@ -226,14 +226,14 @@
       box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.22), 0 4px 16px -4px rgba(37, 99, 235, 0.12);
       overflow: hidden;
     }
-    #cortex-window.open {
+    #Tesla-window.open {
       display: flex;
       animation: msgPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @media (max-width: 480px) {
-      #cortex-launcher { bottom: 16px; right: 16px; padding: 11px 16px; font-size: 13px; }
-      #cortex-greeting { bottom: 74px; right: 16px; max-width: calc(100vw - 32px); }
-      #cortex-window { right: 16px; bottom: 78px; width: calc(100vw - 32px); height: min(500px, calc(100vh - 104px)); }
+      #Tesla-launcher { bottom: 16px; right: 16px; padding: 11px 16px; font-size: 13px; }
+      #Tesla-greeting { bottom: 74px; right: 16px; max-width: calc(100vw - 32px); }
+      #Tesla-window { right: 16px; bottom: 78px; width: calc(100vw - 32px); height: min(500px, calc(100vh - 104px)); }
     }
   </style>
 </head>
@@ -254,9 +254,9 @@
 
         <!-- Desktop Right CTA -->
         <div class="hidden md:flex items-center gap-2.5">
-          <button type="button" id="nav-cortex-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-skytint text-cobalt border border-blue-200/80 text-xs font-semibold tracking-wide hover:bg-cobalt hover:text-white transition-colors shadow-xs">
+          <button type="button" id="nav-Tesla-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-skytint text-cobalt border border-blue-200/80 text-xs font-semibold tracking-wide hover:bg-cobalt hover:text-white transition-colors shadow-xs">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-            <span>Ask Cortex</span>
+            <span>Ask Tesla</span>
           </button>
           <a href="#contact" data-route="contact" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-deepslate text-white text-xs font-semibold tracking-wide hover:bg-cobalt transition-colors shadow-sm">
             <span>Get in Touch</span>
@@ -283,9 +283,9 @@
       <a href="#experience" data-route="experience" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-skytint hover:text-cobalt transition-colors">Experience</a>
       <a href="#about" data-route="about" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-skytint hover:text-cobalt transition-colors">About</a>
       <a href="#contact" data-route="contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 hover:bg-skytint hover:text-cobalt transition-colors">Contact</a>
-      <button type="button" id="mobile-cortex-btn" class="w-full text-left flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-cobalt bg-skytint/70 hover:bg-skytint transition-colors">
+      <button type="button" id="mobile-Tesla-btn" class="w-full text-left flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-cobalt bg-skytint/70 hover:bg-skytint transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-        <span>Ask Cortex</span>
+        <span>Ask Tesla</span>
       </button>
     </div>
   </header>
@@ -973,11 +973,11 @@
     <span id="toast-message">Copied to clipboard!</span>
   </div>
 
-  <!-- ==================== PORTFOLIO ASSISTANT CHATBOT (CORTEX) ==================== -->
+  <!-- ==================== PORTFOLIO ASSISTANT CHATBOT (Tesla) ==================== -->
   <!-- Dismissible Greeting Bubble -->
-  <div id="cortex-greeting" role="status">
+  <div id="Tesla-greeting" role="status">
     <p class="text-xs font-medium text-deepslate leading-snug">
-      Hi! I'm Cortex — ask me about Sharath's projects, skills, or resume.
+      Hi! I'm Tesla — ask me about Sharath's projects, skills, or resume.
     </p>
     <button id="chatbot-greeting-close" type="button" aria-label="Dismiss greeting" class="text-slate-400 hover:text-deepslate transition-colors shrink-0 -mt-0.5">
       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -985,7 +985,7 @@
   </div>
 
   <!-- Chat Window -->
-  <div id="cortex-window" role="dialog" aria-label="Cortex Portfolio Assistant Chat">
+  <div id="Tesla-window" role="dialog" aria-label="Tesla Portfolio Assistant Chat">
     <!-- Chat Header -->
     <div class="px-4 py-3.5 bg-gradient-to-r from-skytint via-white to-alabaster border-b border-slate-200/80 flex items-center justify-between gap-2 shrink-0">
       <div class="flex items-center gap-3 min-w-0">
@@ -997,7 +997,7 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h2 class="font-display text-sm font-bold text-deepslate leading-tight truncate">Cortex</h2>
+            <h2 class="font-display text-sm font-bold text-deepslate leading-tight truncate">Tesla</h2>
             <span class="font-mono text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-md border border-emerald-200">Online</span>
           </div>
           <p class="text-[11px] text-slate-500 truncate">Sharath's Portfolio Assistant</p>
@@ -1029,7 +1029,7 @@
 
     <!-- Input Bar -->
     <form id="chatbot-form" class="p-3 bg-white border-t border-slate-200/80 flex items-center gap-2 shrink-0">
-      <input id="chatbot-input" type="text" autocomplete="off" placeholder="Ask Cortex about projects, skills, resume..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-porcelain border border-slate-200 text-xs sm:text-sm text-deepslate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cobalt/30 focus:border-cobalt transition-all" />
+      <input id="chatbot-input" type="text" autocomplete="off" placeholder="Ask Tesla about projects, skills, resume..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-porcelain border border-slate-200 text-xs sm:text-sm text-deepslate placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cobalt/30 focus:border-cobalt transition-all" />
       <button type="submit" aria-label="Send message" class="p-2.5 rounded-xl bg-cobalt text-white hover:bg-blue-700 transition-colors shadow-sm shrink-0">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
       </button>
@@ -1037,7 +1037,7 @@
   </div>
 
   <!-- Floating Pill Launcher Button -->
-  <button id="cortex-launcher" type="button" title="Ask Cortex" aria-label="Ask Cortex" aria-expanded="false">
+  <button id="Tesla-launcher" type="button" title="Ask Tesla" aria-label="Ask Tesla" aria-expanded="false">
     <span class="bot-pulse-ring"></span>
     <svg id="chatbot-icon-open" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
@@ -1045,7 +1045,7 @@
     <svg id="chatbot-icon-close" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" style="display:none;">
       <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
     </svg>
-    <span id="cortex-launcher-label">Ask Cortex</span>
+    <span id="Tesla-launcher-label">Ask Tesla</span>
   </button>
 
   <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
@@ -1784,16 +1784,16 @@
     }
 
     // -------------------------------------------------------------------------
-    // 12. PORTFOLIO ASSISTANT CHATBOT — CORTEX (OFFLINE KNOWLEDGE BASE + ACTIONS)
+    // 12. PORTFOLIO ASSISTANT CHATBOT — Tesla (OFFLINE KNOWLEDGE BASE + ACTIONS)
     // -------------------------------------------------------------------------
-    const chatbotWindow = document.getElementById('cortex-window');
-    const chatbotLauncher = document.getElementById('cortex-launcher');
-    const chatbotLauncherLabel = document.getElementById('cortex-launcher-label');
-    const navCortexBtn = document.getElementById('nav-cortex-btn');
-    const mobileCortexBtn = document.getElementById('mobile-cortex-btn');
+    const chatbotWindow = document.getElementById('Tesla-window');
+    const chatbotLauncher = document.getElementById('Tesla-launcher');
+    const chatbotLauncherLabel = document.getElementById('Tesla-launcher-label');
+    const navTeslaBtn = document.getElementById('nav-Tesla-btn');
+    const mobileTeslaBtn = document.getElementById('mobile-Tesla-btn');
     const chatbotClose = document.getElementById('chatbot-close');
     const chatbotClear = document.getElementById('chatbot-clear');
-    const chatbotGreeting = document.getElementById('cortex-greeting');
+    const chatbotGreeting = document.getElementById('Tesla-greeting');
     const chatbotGreetingClose = document.getElementById('chatbot-greeting-close');
     const chatbotMessages = document.getElementById('chatbot-messages');
     const chatbotForm = document.getElementById('chatbot-form');
@@ -1820,7 +1820,7 @@
       chatbotLauncher.setAttribute('aria-expanded', 'false');
       chatbotIconOpen.style.display = 'block';
       chatbotIconClose.style.display = 'none';
-      if (chatbotLauncherLabel) chatbotLauncherLabel.textContent = 'Ask Cortex';
+      if (chatbotLauncherLabel) chatbotLauncherLabel.textContent = 'Ask Tesla';
     }
 
     function toggleChatbot() {
@@ -1834,9 +1834,9 @@
     }
 
     if (chatbotLauncher) chatbotLauncher.addEventListener('click', toggleChatbot);
-    if (navCortexBtn) navCortexBtn.addEventListener('click', toggleChatbot);
-    if (mobileCortexBtn) {
-      mobileCortexBtn.addEventListener('click', () => {
+    if (navTeslaBtn) navTeslaBtn.addEventListener('click', toggleChatbot);
+    if (mobileTeslaBtn) {
+      mobileTeslaBtn.addEventListener('click', () => {
         closeMobileMenu();
         openChatbot();
       });
@@ -1914,9 +1914,9 @@
       const q = rawQuery.toLowerCase().trim();
 
       // Bot identity / name queries
-      if (/\b(who are you|your name|what are you|cortex|bot name)\b/.test(q)) {
+      if (/\b(who are you|your name|what are you|Tesla|bot name)\b/.test(q)) {
         return {
-          text: "I'm Cortex, Sharath Nair's interactive portfolio assistant! I can walk you through his Edge AI & VLSI projects, internships, skills, education, achievements, or help you download his resume PDF.",
+          text: "I'm Tesla, Sharath Nair's interactive portfolio assistant! I can walk you through his Edge AI & VLSI projects, internships, skills, education, achievements, or help you download his resume PDF.",
           actions: [
             { label: 'Explore Projects', type: 'route', payload: 'projects' },
             { label: 'Download Resume PDF', type: 'resume' }
@@ -1927,7 +1927,7 @@
       // Greetings
       if (/^(hi|hello|hey|good morning|good afternoon|good evening|namaste)\b/.test(q)) {
         return {
-          text: "Hello! I'm Cortex, Sharath's portfolio assistant. Ask me about his Edge AI & VLSI projects, internships, skills, education, achievements, or how to download his resume.",
+          text: "Hello! I'm Tesla, Sharath's portfolio assistant. Ask me about his Edge AI & VLSI projects, internships, skills, education, achievements, or how to download his resume.",
           actions: [
             { label: 'Explore Projects', type: 'route', payload: 'projects' },
             { label: 'Download Resume PDF', type: 'resume' }
@@ -2108,7 +2108,7 @@
       chatbotMessages.innerHTML = '';
       appendMessage(
         'bot',
-        "Hi! I'm Cortex, Sharath's portfolio assistant. Ask me anything about his projects, internships, skills, education, or resume.",
+        "Hi! I'm Tesla, Sharath's portfolio assistant. Ask me anything about his projects, internships, skills, education, or resume.",
         [
           { label: 'Explore Projects', type: 'route', payload: 'projects' },
           { label: 'Download Resume PDF', type: 'resume' }
